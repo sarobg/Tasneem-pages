@@ -8,17 +8,32 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
-themeToggle?.addEventListener("click", () => {
-  const isDark = document.body.classList.toggle("dark");
-  themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
-  if (statusText) {
-    statusText.textContent = isDark ? "Dark Preview Active" : "Ready to Publish";
+function setDarkMode(enabled) {
+  document.body.classList.toggle("dark", enabled);
+  document.body.classList.toggle("dark-mode", enabled);
+  document.body.setAttribute("data-theme", enabled ? "dark" : "light");
+
+  if (themeToggle) {
+    themeToggle.textContent = enabled ? "Light Mode" : "Dark Mode";
   }
+  if (statusText) {
+    statusText.textContent = enabled ? "Dark Preview Active" : "Ready to Publish";
+  }
+}
+
+themeToggle?.addEventListener("click", () => {
+  const currentlyDark =
+    document.body.classList.contains("dark") ||
+    document.body.classList.contains("dark-mode") ||
+    document.body.getAttribute("data-theme") === "dark";
+  setDarkMode(!currentlyDark);
 });
 
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = document.getElementById("nameInput")?.value.trim() || "there";
-  formFeedback.textContent = Thanks, ${name}! Your message preview was recorded locally.;
+  if (formFeedback) {
+    formFeedback.textContent = Thanks, ${name}! Your message preview was recorded locally.;
+  }
   contactForm.reset();
 });

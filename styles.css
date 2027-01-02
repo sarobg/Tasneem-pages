@@ -291,3 +291,23 @@ body {
     display: none;
   }
 }
+body.dark,
+body.dark-mode,
+body[data-theme="dark"] {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+body.dark .card,
+body.dark-mode .card,
+body[data-theme="dark"] .card,
+body.dark .contact-box,
+body.dark-mode .contact-box,
+body[data-theme="dark"] .contact-box,
+body.dark header,
+body.dark-mode header,
+body[data-theme="dark"] header {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+}
