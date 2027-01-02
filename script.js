@@ -21,19 +21,24 @@ function setDarkMode(enabled) {
   }
 }
 
-themeToggle?.addEventListener("click", () => {
-  const currentlyDark =
-    document.body.classList.contains("dark") ||
-    document.body.classList.contains("dark-mode") ||
-    document.body.getAttribute("data-theme") === "dark";
-  setDarkMode(!currentlyDark);
-});
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const currentlyDark =
+      document.body.classList.contains("dark") ||
+      document.body.classList.contains("dark-mode") ||
+      document.body.getAttribute("data-theme") === "dark";
+    setDarkMode(!currentlyDark);
+  });
+}
 
-contactForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const name = document.getElementById("nameInput")?.value.trim() || "there";
-  if (formFeedback) {
-    formFeedback.textContent = Thanks, ${name}! Your message preview was recorded locally.;
-  }
-  contactForm.reset();
-});
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nameInput = document.getElementById("nameInput");
+    const name = nameInput ? nameInput.value.trim() || "there" : "there";
+    if (formFeedback) {
+      formFeedback.textContent = "Thanks, " + name + "! Your message preview was recorded locally.";
+    }
+    contactForm.reset();
+  });
+}
